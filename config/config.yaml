@@ -1,0 +1,20 @@
+rag:
+ chunk_size: 300
+ chunk_overlap: 15
+ top_k: 5
+ docs_dir: "data/docs"
+ persist_dir: "data/chroma"
+
+llm:
+ model: "deepseek-chat"
+ base_url: "https://api.deepseek.com"
+ temperature: 0.1
+
+embedding:
+ model: "text-embedding-v4"
+
+rerank:
+ model: "gte-rerank-v2"
+ candidate_n: 20
+ top_n: 5
+ reject_threshold: 0.3

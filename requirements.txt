@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+pydantic
+PyYAML
+python-dotenv
+dashscope
+openai
+chromadb
+pypdf
+python-docx
+langchain-text-splitters
+jieba
+rank-bm25
+httpx
+pytest

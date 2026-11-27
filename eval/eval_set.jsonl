@@ -1,0 +1,28 @@
+{"question": "差旅费每天上限多少？", "gold": "500", "type": "normal"}
+{"question": "入职满一年几天年假", "gold": "5天", "type": "normal"}
+{"question": "白皮书推荐的GPU显卡型号", "gold": null, "type": "trap"}
+{"question": "结合上下文增强向量与 BM25 后,能把检索失败率降低多少？", "gold": "2.9", "type": "normal"}
+{"question": "Lost in the Middle研究给企业采购长上下文模型带来什么提示？", "gold": "容量采购", "type": "normal"}
+{"question": "RAG 的检索阶段可能出现什么问题？", "gold": "漏掉有效资料", "type": "normal"}
+{"question": "这本书里讲了怎么投资股票吗？", "gold": null, "type": "trap"}
+{"question": "报销单需要在几天内提交？", "gold": "3个工作日内", "type": "normal"}
+{"question": "市内打车单次报销上限？", "gold": "100", "type": "normal"}
+{"question": "住宿费每晚标准多少？", "gold": "300", "type": "normal"}
+{"question": "报销流程需谁审批？", "gold": "部门主管", "type": "normal"}
+{"question": "工作日加班超过几点，可以报销打车费？", "gold": "晚上9点", "type": "normal"}
+{"question": "什么时候加班可以申请调休？", "gold": "周末", "type": "normal"}
+{"question": "有没有文档讲了怎么投资股票？", "gold": null, "type": "trap"}
+{"question": "重排模型放在哪个环节之后？", "gold": null, "type": "trap"}
+{"question": "文档预处理有哪些步骤?", "gold": null, "type": "trap"}
+{"question": "在企业 RAG 知识库做资料治理时，针对不同类型资料以及多份来源内容发生冲突，有哪些管理要求？", "gold": "确定来源", "type": "normal"}
+{"question": "接入知识库不能作为什么的同义表达？", "gold": "消除幻觉", "type": "normal"}
+{"question": "BEIR 实验发现哪种方法是稳健基线？", "gold": "BM25", "type": "normal"} 
+{"question": "文档更新时，删除原文后只删除文件、却保留其向量或生成摘要，会造成什么", "gold": "残留", "type": "normal"}
+{"question": "出差在外，每天最多能报销多少？", "gold": "500", "type": "normal"}
+{"question": "在市区里打出租车，一次最多报多少？", "gold": "100", "type": "normal"}
+{"question": "出差住酒店一晚的报销标准是多少？", "gold": "300", "type": "normal"}
+{"question": "报销单要经过谁批准才能通过？", "gold": "部门主管", "type": "normal"}
+{"question": "平时加班到几点之后，打车回家能报销？", "gold": "晚上9点", "type": "normal"}
+{"question": "工作满一年后，每年能休几天年假？", "gold": "5天", "type": "normal"}
+{"question": "哪些时间的加班可以换成调休？", "gold": "周末", "type": "normal"}
+{"question": "报销单据最晚要在多久以内交上去？", "gold": "3个工作日内", "type": "normal"}
