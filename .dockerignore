@@ -5,3 +5,4 @@ __pycache__/
 .pytest_cache/
 .git/
 /test_*.py
+项目计划.md
