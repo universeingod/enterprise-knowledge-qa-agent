@@ -1,6 +1,6 @@
 # 企业知识库问答 Agent
 
-本项目为企业知识库问答 Agent，面向内部文档问答场景；它缓解企业文档查询难、大模型容易编造幻觉的问题；其搭载混合检索、拒答防幻觉能力，自带评测闭环、配置化管理与测试体系，支持 Docker 一键部署。
+本项目是企业知识库问答 Agent，面向内部文档问答场景，缓解企业文档查询难、大模型容易编造幻觉的问题。它搭载混合检索（BM25+向量+RRF）、重排精排、拒答防幻觉，支持多轮会话与查询改写；自带评测闭环、异常兜底（重试+降级链）、测试体系与 Docker 一键部署；并提供 ReAct Agent 路径应对复杂多步推理场景。
 
 ## 架构图
 
@@ -8,7 +8,7 @@
             用户问题
                │
         ┌──────▼──────┐
-        │  FastAPI 薄壳 │  /ask  /build_index  /health
+        │  FastAPI 薄壳 │  /ask  /ask_agent  /build_index  /health
         └──────┬──────┘
                │
         ┌──────▼──────────────┐
@@ -45,7 +45,7 @@ docker compose up --build
 ## 目录结构
 
 ```
-kb_agent/          # ingestion 解析切分 / retrieval 混合检索 / rerank 精排 / generation 生成+拒答 / embedding / config
+kb_agent/          # ingestion 解析切分 / retrieval 混合检索 / rerank 精排 / generation 生成+拒答 / agent ReAct / embedding / retry / config / logging_conf
 api/               # FastAPI 薄壳 main.py + schemas.py
 config/config.yaml # 所有参数可配（chunk_size/top_k/阈值/模型名）
 eval/              # eval_set.jsonl 28题(23 normal+5 trap) + eval.py（hit@k/MRR/recall@20/拒答/faithfulness）
@@ -79,8 +79,21 @@ Dockerfile / docker-compose.yml / requirements.txt
 
 完整评测见 [评测报告.md](评测报告.md)。
 
+## 架构说明：为什么有两条问答路径
+
+| | `/ask` 管道式（默认） | `/ask_agent` Agent 式（复杂场景） |
+|---|---|---|
+| 流程 | 检索→重排→拒答→生成（固定） | ReAct 循环（LLM 决定检索几次） |
+| 优点 | 便宜、快、确定、已评测 | 灵活、多步推理、并行多查询 |
+| 代价 | 只能走固定流程 | 多几次 LLM 调用，更慢更贵 |
+| 适用 | 简单事实问答 | 复杂多步推理 |
+
+设计原则：管道式和 Agent 式不是"谁更好"，是"场景匹配 + 成本权衡"——默认走便宜的管道，复杂问题才上 Agent（路由思路）。
+
 ## Roadmap（规划中）
 
-- 多轮会话 + 上下文管理
+- 上下文压缩（滑窗 + 摘要）
 - 流式输出
-- 引用追踪
+- Agent 引用追踪（结构化来源）
+- Agent 式评测
+- 权限分级（RBAC）

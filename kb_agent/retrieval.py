@@ -65,7 +65,13 @@ def hybrid_retrieve(query: str, top_k: int | None = None, k: int=60) -> list[dic
 
     t0 = time.time()
 
-    vec = retrieve(query, n)
+    try:
+        vec = retrieve(query, n)
+    except Exception as e:
+        logger = logging.getLogger(__name__)
+        logger.warning(f"向量检索失败，降级为纯 BM25：{e}")
+        return bm25_retrieve(query, top_k)    # 降级：只用关键词检索
+
     bm = bm25_retrieve(query, n)
 
     vec_rank = {c["id"] : i for i, c in enumerate(vec)}
